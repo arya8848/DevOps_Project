@@ -30,7 +30,7 @@ jobs:
       - name: Build and push frontend
         uses: docker/build-push-action@v6
         with:
-          context: ./fullstack-ap/frontend
+          context: ./fullstack-app/frontend
           push: true
           tags: aryaarya48/frontend-app:latest
 
