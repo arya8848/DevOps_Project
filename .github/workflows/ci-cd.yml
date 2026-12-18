@@ -49,24 +49,24 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           envs: MONGO_URI
           script: |
-            sudo docker network create todoapp-network || true
+            sudo docker network create todo-network || true
             
             sudo docker pull aryaarya48/backend-app:latest
             sudo docker pull aryaarya48/frontend-app:latest
 
-            sudo docker rm -f todoapp-backendcontainer
-            sudo docker rm -f todoapp-frontendcontainer
+            sudo docker rm -f todo-backendcontainer
+            sudo docker rm -f todo-frontendcontainer
 
             sudo docker run -d \
-              --name todoapp-backendcontainer \
-              --network todoapp-network \
+              --name todo-backendcontainer \
+              --network todo-network \
               -p 5001:5000 \
               -e MONGO_URI="$MONGO_URI" \
               aryaarya48/backend-app:latest
 
             sudo docker run -d \
-              --name todoapp-frontendcontainer \
-              --network todoapp-network \
+              --name todo-frontendcontainer \
+              --network todo-network \
               -p 80:80 \
               aryaarya48/frontend-app:latest
 
