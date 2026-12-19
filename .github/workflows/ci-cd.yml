@@ -49,6 +49,15 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           envs: MONGO_URI
           script: |
+            set -e
+
+            if ! printf '%s\n' "$MONGO_URI" | grep -q '@mongodb_container:27017/'; then
+              echo "ERROR: Incorrect MongoDB hostname in GitHub secret"
+              exit 1
+            fi
+
+            echo "MongoDB hostname verified successfully"
+
             sudo docker network create todo-network || true
             
             sudo docker pull aryaarya48/backend-app:latest
