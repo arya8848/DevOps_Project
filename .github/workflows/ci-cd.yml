@@ -51,12 +51,13 @@ jobs:
           script: |
             set -e
 
-            if ! printf '%s\n' "$MONGO_URI" | grep -q '@mongodb_container:27017/'; then
-              echo "ERROR: Incorrect MongoDB hostname in GitHub secret"
+            if ! printf '%s\n' "$MONGO_URI" | grep -qE 
+            '^mongodb://[^[:space:]]+@mongodb_container:27017/'; then
+              echo "ERROR: Invalid MongoDB connection string"
               exit 1
             fi
 
-            echo "MongoDB hostname verified successfully"
+            echo "MongoDB connection string verified successfully"
 
             sudo docker network create todo-network || true
             
